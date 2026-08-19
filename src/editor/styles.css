@@ -1,0 +1,73 @@
+:root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #f7f7f3; background: #090a0d; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 1120px; min-height: 100vh; background: #090a0d; }
+button, input, textarea, select { font: inherit; }
+button { color: inherit; }
+.app-shell { min-height: 100vh; background: radial-gradient(circle at 20% 0, #202127 0, #0d0e12 35%, #090a0d 72%); }
+.topbar { height: 112px; padding: 24px 38px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2a2b31; }
+.eyebrow { color: #f5df4d; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; font-size: 11px; margin-bottom: 5px; }
+h1 { margin: 0; font-size: 30px; letter-spacing: -.035em; }
+.topbar__actions { display: flex; gap: 10px; }
+.button { border: 0; border-radius: 9px; padding: 13px 18px; font-weight: 750; cursor: pointer; }
+.button:disabled { cursor: wait; opacity: .65; }
+.button--quiet { background: #202127; border: 1px solid #34353c; }
+.button--export { background: #f5df4d; color: #111216; min-width: 142px; box-shadow: 0 8px 30px rgba(245,223,77,.14); }
+.workspace { display: grid; grid-template-columns: minmax(560px, 1fr) 600px; min-height: calc(100vh - 112px); }
+.preview-panel { padding: 28px 38px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; border-right: 1px solid #2a2b31; }
+.preview-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.preview-heading div { display: grid; gap: 3px; }
+.preview-heading span { color: #989aa2; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+.preview-heading strong { font-size: 14px; }
+.status { display: flex; align-items: center; gap: 7px; }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: #65db8b; box-shadow: 0 0 0 4px rgba(101,219,139,.1); }
+.player-frame { min-height: 610px; height: calc(100vh - 230px); border-radius: 12px; overflow: hidden; background: #020203; box-shadow: 0 28px 70px rgba(0,0,0,.42); }
+.preview-note { margin: 14px 0 0; color: #858790; font-size: 12px; }
+.editor-panel { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: rgba(15,16,20,.84); }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); padding: 16px 24px 0; border-bottom: 1px solid #2a2b31; }
+.tab { border: 0; border-bottom: 3px solid transparent; background: transparent; padding: 14px; text-transform: capitalize; color: #858790; font-weight: 750; cursor: pointer; }
+.tab--active { color: #fff; border-color: #f5df4d; }
+.editor-scroll { overflow: auto; padding: 26px 28px 34px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
+.optional-note { grid-column: 1 / -1; margin: 0 0 2px; color: #b5b7bf; font-size: 13px; line-height: 1.5; }
+.form-section-heading { grid-column: 1 / -1; margin-top: 12px; padding-top: 24px; border-top: 1px solid #303138; }
+.form-section-heading h2 { margin-bottom: 6px; }
+.form-section-heading p { margin: 0; color: #9a9ca4; font-size: 13px; line-height: 1.5; }
+.field { min-width: 0; display: grid; gap: 8px; }
+.field--wide { grid-column: 1 / -1; }
+.field > span, .style-card__label { color: #a9abb3; text-transform: uppercase; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.field > span { display: flex; justify-content: space-between; align-items: center; }
+.field > span small { color: #858790; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: none; }
+input::placeholder, textarea::placeholder { color: #9a9ca4; opacity: 1; }
+input, textarea, select { width: 100%; border: 1px solid #35363d; border-radius: 8px; background: #191a1f; color: #f7f7f3; padding: 12px 13px; outline: none; }
+input:focus, textarea:focus, select:focus { border-color: #f5df4d; box-shadow: 0 0 0 3px rgba(245,223,77,.09); }
+textarea { resize: vertical; line-height: 1.45; }
+.players-list { display: grid; gap: 8px; }
+.team-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.team-toggle__button { min-height: 46px; border: 1px solid #3b3c43; border-radius: 8px; background: #1b1c21; color: #a9abb3; font-weight: 800; cursor: pointer; }
+.team-toggle__button--active-red { background: #d71920; border-color: #d71920; color: #fff; }
+.team-toggle__button--active-white { background: #f3f2ed; border-color: #f3f2ed; color: #111216; }
+.team-help { margin: 0 0 16px; color: #9a9ca4; font-size: 13px; line-height: 1.5; }
+.player-editor { display: grid; grid-template-columns: 30px 64px minmax(0, 1fr) 44px; gap: 8px; align-items: center; }
+.player-editor__index { color: #666871; font: 700 11px ui-monospace, monospace; }
+.player-editor input, .player-editor select { padding: 10px; }
+.number-input { text-align: center; }
+.captain { height: 38px; width: 38px; border: 1px solid #3b3c43; border-radius: 50%; background: #1b1c21; color: #777982; font-weight: 900; cursor: pointer; }
+.captain--active { color: #141519; background: #f5df4d; border-color: #f5df4d; }
+h2 { margin: 0 0 8px; font-size: 18px; }
+.section-copy { color: #898b93; line-height: 1.55; margin: 0 0 22px; font-size: 13px; }
+.colour-grid { display: grid; gap: 16px; }
+.colour-control { display: grid; grid-template-columns: 50px 1fr; gap: 8px; }
+.colour-control input[type="color"] { padding: 4px; height: 46px; }
+.style-card, .asset-note { margin-top: 26px; padding: 20px; border: 1px solid #33343b; border-radius: 10px; background: linear-gradient(145deg, #1d1e23, #15161a); }
+.style-card strong { display: block; font-size: 19px; margin: 10px 0 5px; }
+.style-card p, .asset-note p { color: #9698a0; line-height: 1.5; margin: 0; font-size: 13px; }
+.asset-note strong { display: block; margin-bottom: 7px; }
+code { color: #f5df4d; }
+.render-message { min-height: 70px; border-top: 1px solid #2a2b31; padding: 14px 28px; display: flex; align-items: center; font-size: 13px; color: #a5a7af; }
+.render-message p { margin: 0; }
+.spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid #44464e; border-top-color: #f5df4d; border-radius: 50%; margin-right: 8px; animation: spin .8s linear infinite; }
+.message { padding: 10px 12px; width: 100%; border-radius: 7px; }
+.message--error { color: #ffb6b6; background: rgba(184,48,48,.15); }
+.message--success { color: #bbefca; background: rgba(58,167,90,.13); }
+.message a { color: inherit; font-weight: 800; }
+@keyframes spin { to { transform: rotate(360deg); } }

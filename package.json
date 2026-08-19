@@ -1,0 +1,33 @@
+{
+  "name": "animated-team-sheet",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "app": "concurrently -k -n EDITOR,RENDER -c cyan,magenta \"npm:editor\" \"npm:server\"",
+    "editor": "vite --host 127.0.0.1 --port 5173",
+    "server": "tsx server.ts",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts TeamSheet out/team-sheet.mp4 --codec=h264",
+    "still": "remotion still src/index.ts TeamSheet out/team-sheet-preview.png --frame=300"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.361",
+    "@remotion/cli": "^4.0.361",
+    "@remotion/player": "^4.0.361",
+    "@remotion/renderer": "^4.0.361",
+    "express": "^5.1.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "remotion": "^4.0.361"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.2",
+    "concurrently": "^9.2.1",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.3"
+  }
+}
