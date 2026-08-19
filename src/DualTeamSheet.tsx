@@ -225,7 +225,11 @@ const Intro = ({data, frame}: {data: TeamSheetData; frame: number}) => {
       <Texture />
       <div style={{position: 'absolute', inset: '-30px -210px -30px 62%', background: data.whiteTeamColor, transform: `skewX(-13deg) translateX(${(1 - titleIn) * 180}px)`}} />
       <div style={{position: 'absolute', left: 72, top: 330, width: 760, transform: `translateY(${(1 - titleIn) * 90}px)`, opacity: titleIn}}>
-        {data.introTitle && <PosterHeading color="#fffdf8">{data.introTitle}</PosterHeading>}
+        {data.introTitle && (
+          <div style={{fontFamily: uiFont, fontWeight: 900, fontSize: 38, lineHeight: 1, letterSpacing: 9, color: '#fffdf8', textTransform: 'uppercase', marginBottom: 18}}>
+            {data.introTitle}
+          </div>
+        )}
         {data.introTitleAccent && <div style={{fontFamily: displayFont, fontSize: 180, lineHeight: 0.82, color: '#fffdf8', letterSpacing: -4}}>{data.introTitleAccent.toUpperCase()}</div>}
         {data.teamName && <div style={{fontFamily: uiFont, fontWeight: 900, fontSize: 18, letterSpacing: 6, color: data.accent, marginTop: 36}}>{data.teamName.toUpperCase()}</div>}
       </div>
@@ -252,7 +256,7 @@ const Outro = ({data, frame}: {data: TeamSheetData; frame: number}) => {
           </div>
         </div>
       </div>
-      <div style={{position: 'absolute', left: 58, top: 700, width: 420, color: '#fff', fontFamily: scriptFont, fontWeight: 900, fontSize: 76, lineHeight: 0.95, textAlign: 'right', transform: 'rotate(-2deg)'}}>
+      <div style={{position: 'absolute', left: 58, top: 735, width: 420, color: '#fff', fontFamily: uiFont, fontWeight: 900, fontSize: 38, lineHeight: 1, letterSpacing: 7, textAlign: 'right', textTransform: 'uppercase'}}>
         {data.fixtureLabel || data.introTitle}
       </div>
     </AbsoluteFill>
